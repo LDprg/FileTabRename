@@ -40,12 +40,14 @@ class FileTabRenameCommand(sublime_plugin.WindowCommand):
             new = os.path.join(branch, leaf)
 
             try:
-                if len(leaf) == 0:
+                # The input panel selects the stem only. Clearing it leaves the old extension.
+                extension = os.path.splitext(old)[1]
+                if not leaf.strip(" .") or leaf.strip() == extension:
                     sublime.error_message("No filename given")
                     return
 
                 if os.path.exists(new) and old.lower() != new.lower():
-                    sublime.error_message(new + " already exists")
+                    sublime.error_message(leaf + " already exists")
                     return
 
                 os.rename(old, new)
